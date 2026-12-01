@@ -357,7 +357,20 @@ def write_workbook(rows, path=XLSX_PATH):
         letter = get_column_letter(col)
         ws.column_dimensions[letter].width = WIDTHS.get(FIELDS[col - 1], 14)
 
+    # One row per symbol. Rows arrive newest date first, biggest mover first
+    # within a date, so the first occurrence is the one to keep; later dates for
+    # a name already shown are dropped from the workbook only - the CSV keeps
+    # every session as the permanent record.
+    seen = set()
+    unique = []
     for row in rows:
+        symbol = row.get("symbol")
+        if symbol in seen:
+            continue
+        seen.add(symbol)
+        unique.append(row)
+
+    for row in unique:
         ws.append([_text_to_cell(f, row.get(f, "")) for f in FIELDS])
 
     for col, field in enumerate(FIELDS, start=1):
@@ -370,6 +383,7 @@ def write_workbook(rows, path=XLSX_PATH):
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = f"A1:{get_column_letter(len(FIELDS))}{max(ws.max_row, 1)}"
     wb.save(path)
+    return len(unique)
 
 
 def merge_rows(existing, date_str, new_rows):
@@ -575,10 +589,11 @@ def run(args, day, date_str):
 
     write_rows(merged, csv_path)
     xlsx_path = Path(args.xlsx)
-    write_workbook(merged, xlsx_path)
+    unique_count = write_workbook(merged, xlsx_path)
     dates = len({r["date"] for r in merged})
     print(f"{date_str}: wrote {len(new_rows)} rows; file now holds "
-          f"{len(merged)} rows across {dates} dates")
+          f"{len(merged)} rows across {dates} dates; "
+          f"workbook shows {unique_count} unique symbols")
 
     # The file is the message. Only a one-line label rides along with it.
     caption = f"Price movers {date_str} - {len(new_rows)} rows"

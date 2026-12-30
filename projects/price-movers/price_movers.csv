@@ -1,4 +1,8 @@
 date,symbol,fyers_code,company,close,change_pct,volume,avg_volume_10d,rvol,market_cap_cr,exchange,series
+2026-12-30,MPIMANIPAL,"NSE:MPIMANIPAL-EQ, ",Manipal Payment and Identity Solutions Limited,299.30,10.54,26807321,2931922,87.67,6271,NSE,EQ
+2026-12-30,GENESYS,"NSE:GENESYS-EQ, ",Genesys International Corporation Limited,159.06,6.94,32344496,3576593,85.67,995,NSE,EQ
+2026-12-30,SUMICHEM,"NSE:SUMICHEM-EQ, ",Sumitomo Chemical India Ltd.,354.70,6.25,12553234,1584277,32.72,16666,NSE,EQ
+2026-12-30,SYRMA,"NSE:SYRMA-EQ, ",Syrma SGS Technology Limited,1709.00,5.36,2713047,1454393,2.13,31189,NSE,EQ
 2026-12-29,MANIKA,"NSE:MANIKA-EQ, ",Manika Plastech Limited,48.31,19.37,3616798,614162,12.68,473,NSE,EQ
 2026-12-29,SKYWAYS,"NSE:SKYWAYS-EQ, ",Skyways Air Services Limited,123.87,13.06,66845093,7591861,65.47,1591,NSE,EQ
 2026-12-29,SYNCOMF,"NSE:SYNCOMF-EQ, ",Syncom Formulation (India) Ltd.,32.21,12.54,216724004,42613821,8.19,2692,NSE,EQ
